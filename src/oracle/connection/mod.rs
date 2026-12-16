@@ -457,6 +457,7 @@ impl OciConnection {
                     OciDataType::Timestamp => oracle::sql_type::OracleType::Timestamp(0),
                     OciDataType::IntervalYM => oracle::sql_type::OracleType::IntervalYM(2),
                     OciDataType::IntervalDS => oracle::sql_type::OracleType::IntervalDS(2, 6),
+                    OciDataType::Numeric => oracle::sql_type::OracleType::Number(0, 0),
                 };
                 (format!("out{}", id), tpe)
             })

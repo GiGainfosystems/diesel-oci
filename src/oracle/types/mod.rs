@@ -5,6 +5,7 @@ use super::backend::*;
 use diesel::sql_types::*;
 use std::hash::Hash;
 
+mod enum_mapping;
 mod interval;
 mod primitives;
 

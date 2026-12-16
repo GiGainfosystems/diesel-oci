@@ -30,9 +30,11 @@ impl<'a> Deref for BindValue<'a> {
 
 fn default_value(d: &'_ OciDataType) -> &'static dyn oracle::sql_type::ToSql {
     match d {
-        OciDataType::Bool | OciDataType::SmallInt | OciDataType::Integer | OciDataType::BigInt => {
-            &oracle::sql_type::OracleType::Number(0, 0)
-        }
+        OciDataType::Bool
+        | OciDataType::SmallInt
+        | OciDataType::Integer
+        | OciDataType::BigInt
+        | OciDataType::Numeric => &oracle::sql_type::OracleType::Number(0, 0),
         OciDataType::Float => &oracle::sql_type::OracleType::BinaryFloat,
         OciDataType::Double => &oracle::sql_type::OracleType::BinaryDouble,
         OciDataType::Text => &oracle::sql_type::OracleType::Varchar2(0),

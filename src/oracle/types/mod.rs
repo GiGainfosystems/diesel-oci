@@ -5,6 +5,7 @@ use super::backend::*;
 use diesel::sql_types::*;
 use std::hash::Hash;
 
+mod enum_mapping;
 mod interval;
 mod primitives;
 
@@ -60,6 +61,8 @@ pub enum OciDataType {
     IntervalYM,
     /// A time interval value with days, hours, minutes, seconds and possibly fractions of seconds
     IntervalDS,
+    /// An arbitrary precision number, stored as Oracle `NUMBER` without a fixed precision
+    Numeric,
 }
 
 impl HasSqlType<SmallInt> for Oracle {
@@ -138,6 +141,14 @@ impl HasSqlType<Bool> for Oracle {
     fn metadata(_: &mut Self::MetadataLookup) -> Self::TypeMetadata {
         OciTypeMetadata {
             tpe: OciDataType::Bool,
+        }
+    }
+}
+
+impl HasSqlType<Numeric> for Oracle {
+    fn metadata(_: &mut Self::MetadataLookup) -> Self::TypeMetadata {
+        OciTypeMetadata {
+            tpe: OciDataType::Numeric,
         }
     }
 }
